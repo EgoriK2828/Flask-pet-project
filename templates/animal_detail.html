@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Детали животного</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .card-img-top {
+            width: 100%;
+            height: 600px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand" href="#">Приют для животных</a>
+    </nav>
+
+    <div class="container mt-5">
+        {% if animal %}
+            <div class="card">
+                <img src="{{ url_for('uploaded_file', filename=animal.image_filename) }}" class="card-img-top" alt="{{ animal.name }}">
+                <div class="card-body">
+                    <h3 class="card-title">{{ animal.name }}</h3>
+                    <p class="card-text"><strong>Тип:</strong> {{ animal.type }}</p>
+                    <p class="card-text"><strong>Описание:</strong> {{ animal.description }}</p>
+                    <a href="{{ url_for('index') }}" class="btn btn-secondary">Назад</a>
+                </div>
+            </div>
+        {% else %}
+            <div class="alert alert-warning" role="alert">
+                Животное не найдено!
+            </div>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Назад</a>
+        {% endif %}
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
